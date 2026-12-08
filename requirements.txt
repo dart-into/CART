@@ -1,0 +1,11 @@
+torch>=2.3
+torchvision>=0.18
+timm>=0.9
+numpy>=1.26
+opencv-python>=4.9
+scikit-image>=0.22
+scikit-learn>=1.4
+pandas>=2.1
+Pillow>=10.0
+tqdm>=4.66
+kornia>=0.7
