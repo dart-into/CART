@@ -42,19 +42,21 @@ data/
       image.jpg
   distorted/
     blur/
+      level_1/class_name/image.jpg
       level_2/class_name/image.jpg
       level_3/class_name/image.jpg
       level_4/class_name/image.jpg
-      level_5/class_name/image.jpg
     overexposure/
+      level_1/class_name/image.jpg
       level_2/class_name/image.jpg
       level_3/class_name/image.jpg
       level_4/class_name/image.jpg
-      level_5/class_name/image.jpg
 ```
 
-The directory names `level_2` through `level_5` correspond to Levels 1 through
-4 in the paper.
+The directory names `level_1` through `level_4` directly correspond to Levels 1
+through 4 in the paper.
+All user-facing and reported levels use this 1–4 convention; zero-based indices
+exist only internally where required by PyTorch classification losses.
 
 Generated labels, restored images, CSV splits, and metrics are written under
 `outputs/` by default.
@@ -88,7 +90,7 @@ python src/train_dti.py
 python src/train_idla.py --tasks blur overexposure
 
 for task in blur overexposure; do
-  for level in 2 3 4 5; do
+  for level in 1 2 3 4; do
     python src/train_pdla.py --task "$task" --level "$level"
     python src/train_restoration.py --task "$task" --level "$level"
   done
